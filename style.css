@@ -1,0 +1,488 @@
+/* ==========================================================================
+   1. FONTS & GLOBAL RESET
+   ========================================================================== */
+@font-face {
+    font-family: 'Netflix Sans';
+    src: url('fonts/NetflixSans-Regular.woff2') format('woff2');
+    font-weight: 400;
+}
+
+@font-face {
+    font-family: 'Netflix Sans';
+    src: url('fonts/NetflixSans-Bold.woff2') format('woff2');
+    font-weight: 700;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    background-color: #000;
+    color: #fff;
+    /* Primary font with fallbacks */
+    font-family: 'Netflix Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+/* ==========================================================================
+   2. HERO SECTION & NAVIGATION
+   ========================================================================== */
+.hero {
+    height: 100vh;
+    background: url('background.jpg');
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    /* Adjusted gradient for slightly less dark in the middle */
+    background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.4) 60%, rgba(0,0,0,0.9) 100%);
+    z-index: 1;
+}
+
+.navbar { 
+    display: flex; 
+    justify-content: space-between; 
+    padding: 25px 10%; 
+    z-index: 10; 
+    align-items: center; 
+}
+
+.logo { width: 150px; }
+
+.nav-right { display: flex; gap: 15px; align-items: center; }
+
+/* Language Dropdown Styles */
+.lang-container {
+    position: relative; 
+    display: inline-flex;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 4px;
+    padding: 6px 30px 6px 10px; /* Extra right padding for the arrow */
+    width: auto;
+}
+
+.lang-dropdown {
+    background: transparent;
+    color: white;
+    border: none;
+    outline: none;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    font-size: 0.9rem;
+    padding-right: 10px;
+}
+
+.lang-container::after {
+    content: '▼';
+    font-size: 0.6rem;
+    color: white;
+    position: absolute;
+    right: 10px; 
+    pointer-events: none;
+}
+
+/* Hero Content & Email Form */
+.hero-content { position: relative; z-index: 10; text-align: center; margin: auto; max-width: 800px; }
+.hero-content h1 { font-size: 3.5rem; font-weight: 900; }
+.price-tag { font-size: 1.5rem; margin: 1rem 0; }
+
+.email-instruction {
+    font-size: 1.25rem;
+    margin-bottom: 20px;
+    text-align: center;
+    padding-top: 5%;
+}
+
+.email-form { 
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    gap: 8px; 
+    max-width: 800px; 
+    margin: 0 auto; 
+    margin-top: 20px; 
+}
+
+.email-form input, .netflix-input { 
+    flex: 1;
+    width: 450px; 
+    height: 56px;
+    padding: 20px; 
+    background: rgba(0,0,0,0.4); 
+    border: 1px solid rgba(255, 255, 255, 0.5); 
+    color: white; 
+    border-radius: 4px; 
+    font-size: 1.0rem !important;
+}
+
+/* Hero Divider (The Arc) */
+.arc-wrapper { position: absolute; bottom: -50px; width: 100%; height: 100px; z-index: 5; overflow: hidden; }
+.arc {
+    width: 150%; height: 100%; background: #000;
+    border-top: 4px solid #e50914; border-radius: 50% 50% 0 0;
+    position: absolute; left: -25%;
+    box-shadow: 0 -15px 30px rgba(229, 9, 20, 0.5);
+}
+
+/* ==========================================================================
+   3. BUTTONS (Restored Netflix Red Styles)
+   ========================================================================== */
+.signin-btn, .get-started {
+    background: #e50914; 
+    color: white; 
+    border: none;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.25s ease, transform 0.1s ease;
+}
+
+.signin-btn { padding: 8px 19px; }
+
+.get-started {
+    font-size: 1.5rem;
+    padding: 0 30px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+}
+
+.get-started .chevron { margin-left: 12px; font-size: 1.2rem; }
+
+.signin-btn:hover, .get-started:hover {
+    background-color: #c11119; /* Deeper hover red */
+}
+
+.signin-btn:active, .get-started:active {
+    background-color: #980d13; 
+    transform: scale(0.98);
+}
+
+/* ==========================================================================
+   4. TRENDING SECTION (Slider & Rank Numbers)
+   ========================================================================== */
+.trending-section {
+    padding: 20px 10% 40px 10%;
+    background-color: #000;
+    overflow: visible;
+}
+
+.section-title {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #fff;
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 10;
+}
+
+.trending-section h1 {
+    line-height: 1.5 !important;
+    padding-top: 20px !important;
+}
+
+.movie-slider-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.movie-slider {
+    display: flex;
+    gap: 40px;
+    padding: 40px 0 40px 40px;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+    width: 100%;
+}
+
+.movie-slider::-webkit-scrollbar { display: none; }
+
+.movie-card {
+    position: relative;
+    min-width: 180px;
+    max-width: 180px;
+    transition: transform 0.3s ease;
+    z-index: 1;
+}
+
+.movie-card:hover { transform: scale(1.1); z-index: 100; }
+
+.movie-card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 8px;
+    position: relative;
+    z-index: 1;
+}
+
+/* BIG NUMBERS IN FRONT */
+.movie-card::before {
+    content: attr(data-rank);
+    position: absolute;
+    bottom: -10px;
+    left: -35px;
+    font-size: 100px;
+    font-weight: 900;
+    color: #000;
+    -webkit-text-stroke: 2px #fff;
+    z-index: 5;
+    line-height: 1;
+}
+
+.slider-arrow {
+    position: absolute;
+    background: rgba(0, 0, 0, 0.5);
+    color: white;
+    border: none;
+    height: 80px;
+    width: 40px;
+    cursor: pointer;
+    z-index: 10;
+    font-size: 2rem;
+    border-radius: 4px;
+}
+
+.arrow-left { left: -20px; }
+.arrow-right { right: -20px; }
+
+/* ==========================================================================
+   5. REASONS SECTION (Gradient Cards)
+   ========================================================================== */
+.reasons-section { padding: 40px 10%; }
+.reasons-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; }
+
+.reason-card {
+    position: relative;
+    background: linear-gradient(149deg, #192247 0%, #210e17 100%);
+    padding: 30px 20px; 
+    border-radius: 16px; 
+    height: 280px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.reason-card h3 { font-size: 1.5rem; margin-bottom: 15px; position: relative; z-index: 2; }
+.reason-card p { position: relative; z-index: 2; margin-bottom: 10px; }
+
+/* Glowing Icons */
+.reason-card::after {
+    content: '';
+    position: absolute;
+    bottom: -20px;
+    right: -20px;
+    width: 150px;
+    height: 150px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    opacity: 0.7;
+    filter: brightness(1.5);
+}
+
+.reason-1::after {
+    background-image: url(''); 
+    width: 200px; height: 180px; bottom: 0; right: 0;
+    filter: drop-shadow(0 0 15px rgba(100, 100, 255, 0.8));
+}
+.reason-2::after {
+    background-image: url('');
+    width: 100px; height: 100px; bottom: 20px; right: 20px;
+    filter: drop-shadow(0 0 15px rgba(255, 100, 255, 0.8));
+}
+.reason-3::after {
+    background-image: url('https://assets.nflxext.com/ffe/siteui/acquisition/ourStory/fuji/desktop/watch-everywhere-icon.png');
+    width: 180px; height: 180px; bottom: 0; right: 0;
+    filter: drop-shadow(0 0 15px rgba(255, 200, 100, 0.8));
+}
+.reason-4::after {
+    background-image: url('https://assets.nflxext.com/ffe/siteui/acquisition/ourStory/fuji/desktop/kids-profile.png');
+    width: 120px; height: 120px; bottom: 10px; right: 10px;
+    filter: drop-shadow(0 0 15px rgba(100, 255, 100, 0.8));
+}
+
+.p-icon {
+    position: absolute; bottom: 15px; right: 15px;
+    font-size: 3.5rem; opacity: 0.9; z-index: 1;
+}
+
+/* ==========================================================================
+   6. FAQ SECTION
+   ========================================================================== */
+.faq-section { padding: 40px 10% }
+.faq-item-container { margin-bottom: 8px; }
+
+.faq-item {
+    background: #2d2d2d; 
+    padding: 25px; 
+    font-size: 1.5rem; 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.faq-item:hover { background: #414141; }
+
+.faq-answer {
+    background: #2d2d2d;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.25s ease-in-out;
+    border-top: 1px solid #000;
+}
+
+.faq-answer p { padding: 25px; font-size: 1.2rem; line-height: 1.5; }
+
+/* Open State */
+.faq-item-container.active .faq-answer { max-height: 600px; }
+.faq-item-container.active span { display: inline-block; transform: rotate(45deg); }
+.faq-item span { transition: transform 0.2s ease; font-size: 2rem; }
+
+/* ==========================================================================
+   7. FOOTER
+   ========================================================================== */
+.footer { 
+    padding: 50px 4% 20px; 
+    color: rgba(255, 255, 255, 0.7); 
+    width: 100%;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.footer-contact { margin-bottom: 30px; font-size: 1rem; }
+.footer-contact a { color: rgba(255, 255, 255, 0.7); text-decoration: underline; }
+
+.footer-links { 
+    display: grid; 
+    grid-template-columns: repeat(4, 1fr); 
+    gap: 12px;
+    margin-top: 30px;
+    width: 100%;
+}
+
+.footer-links ul { list-style: none; }
+.footer-links li { margin-bottom: 12px; }
+
+.footer-links a {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.875rem;
+    text-decoration: underline;
+}
+
+.lang-selection { margin: 25px 0; }
+.lang-btn {
+    background: black; color: white; border: 1px solid #333;
+    padding: 6px 16px; border-radius: 4px; display: flex;
+    align-items: center; gap: 8px; font-size: 0.875rem; cursor: pointer;
+}
+
+.footer-country { font-size: 0.875rem; margin-top: 15px; color: rgba(255, 255, 255, 0.7); }
+
+.recaptcha-text {
+    font-size: 0.8rem;
+    margin-top: 25px;
+    color: #8c8c8c;
+    line-height: 1.4;
+}
+.recaptcha-text a { color: #0071eb; text-decoration: none; }
+/* ==========================================================================
+   8. RESPONSIVE MEDIA QUERIES (OPTIMIZED)
+   ========================================================================== */
+
+/* Tablets and Small Laptops */
+@media (max-width: 950px) {
+    .hero-content h1 { font-size: 2.5rem; }
+    
+    .email-form {
+        flex-direction: column;
+        width: 100%;
+        padding: 0 5%;
+    }
+
+    .email-form input, .netflix-input {
+        width: 100% !important; /* Forces the 450px to yield */
+        max-width: 500px;
+    }
+
+    .get-started {
+        width: auto;
+        font-size: 1.2rem;
+    }
+
+    .footer-links {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* Mobile Devices */
+@media (max-width: 600px) {
+    .navbar { padding: 15px 5%; }
+    .logo { width: 90px; }
+    .signin-btn { padding: 4px 12px; font-size: 0.9rem; }
+
+    .hero-content { padding: 0 20px; }
+    .hero-content h1 { font-size: 2rem; line-height: 1.1; }
+    .price-tag { font-size: 1.1rem; }
+    
+    /* Fixed overlapping ranking numbers */
+    .movie-slider { 
+        gap: 50px; /* Increased gap to make room for big numbers */
+        padding-left: 35px; 
+    }
+    .movie-card {
+        min-width: 140px;
+        max-width: 140px;
+    }
+    .movie-card img { height: 200px; }
+    .movie-card::before { 
+        font-size: 60px; 
+        left: -30px; 
+        bottom: -5px; 
+    }
+
+    /* Reasons Section stacking */
+    .reasons-grid {
+        grid-template-columns: 1fr; /* Stack cards vertically */
+    }
+    .reason-card {
+        height: auto;
+        min-height: 200px;
+    }
+
+    /* FAQ text scaling */
+    .faq-item { 
+        font-size: 1.1rem; 
+        padding: 18px; 
+    }
+    .faq-answer p { font-size: 1rem; padding: 18px; }
+
+    /* Footer cleanup */
+    .footer-links {
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+    
+    /* Arc height adjustment so it doesn't cut into content */
+    .arc-wrapper { height: 60px; bottom: -30px; }
+}
+
+/* Very Small Screens */
+@media (max-width: 380px) {
+    .footer-links {
+        grid-template-columns: 1fr;
+    }
+}

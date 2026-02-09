@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ph">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netflix Pilipinas - Manood ng mga TV Show Online</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="signInModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle at top, rgba(77, 10, 10, 0.9) 0%, rgba(0, 0, 0, 0.95) 100%); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); z-index: 10000; flex-direction: column; align-items: center; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; overflow-y: auto;">
+        
+        <div style="width: 100%; padding: 25px 60px; box-sizing: border-box; display: flex; justify-content: space-between; align-items: center;">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/0/08/Netflix_2015_logo.svg" style="width: 167px; cursor: pointer; transition: transform 0.3s;" alt="Netflix" onclick="closeSignIn()" onmouseover="this.style.transform='scale(1.02)'" onmouseout="this.style.transform='scale(1)'">
+            <span onclick="closeSignIn()" style="color: white; font-size: 45px; cursor: pointer; line-height: 1; opacity: 0.6; transition: 0.2s;" onmouseover="this.style.opacity='1'; this.style.transform='rotate(90deg)'" onmouseout="this.style.opacity='0.6'; this.style.transform='rotate(0deg)'">&times;</span>
+        </div>
+
+        <div style="width: 100%; max-width: 440px; margin-top: 20px; padding: 48px 68px; box-sizing: border-box; background: rgba(0, 0, 0, 0.75); border-radius: 8px;">
+            
+            <h1 style="font-size: 32px; font-weight: 700; color: white; margin-bottom: 28px; letter-spacing: -0.5px;">Mag-sign In</h1>
+
+            <form onsubmit="event.preventDefault();">
+                <div style="position: relative; margin-bottom: 16px;">
+                    <div id="inputContainer" style="background: #333; border: 1px solid #333; border-radius: 4px; padding: 12px 16px; transition: border-color 0.2s ease;">
+                        <label style="display: block; font-size: 12px; color: #8c8c8c; margin-bottom: 2px;">Email o numero ng mobile</label>
+                        <input type="text" value="xhaxha077@gmail.com" 
+                            onfocus="document.getElementById('inputContainer').style.borderColor='#e50914'; document.getElementById('inputContainer').style.background='#444';"
+                            onblur="document.getElementById('inputContainer').style.borderColor='#333'; document.getElementById('inputContainer').style.background='#333';"
+                            style="width: 100%; background: transparent; border: none; color: white; font-size: 16px; outline: none; padding: 0;">
+                    </div>
+                </div>
+
+                <button type="submit" 
+                    style="width: 100%; padding: 14px; background: #e50914; color: white; border: none; border-radius: 4px; font-size: 16px; font-weight: 700; cursor: pointer; margin-bottom: 12px; transition: 0.2s;"
+                    onmouseover="this.style.backgroundColor='#b20710'"
+                    onmouseout="this.style.backgroundColor='#e50914'">
+                    Mag-sign In
+                </button>
+            </form>
+
+            <div style="display: flex; justify-content: space-between; margin-bottom: 20px;">
+                <div style="display: flex; align-items: center;">
+                    <input type="checkbox" id="remember" checked style="accent-color: #737373;">
+                    <label for="remember" style="color: #b3b3b3; font-size: 13px; margin-left: 5px;">I-remember ako</label>
+                </div>
+                <a href="#" style="color: #b3b3b3; font-size: 13px; text-decoration: none;" onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'">Kailangan ng tulong?</a>
+            </div>
+
+            <div style="margin-top: 40px;">
+                <p style="color: #737373; font-size: 16px;">Bago ka ba sa Netflix? <a href="#" style="color: white; text-decoration: none;" onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'">Mag-sign up na.</a></p>
+                <div style="color: #8c8c8c; font-size: 13px; line-height: 1.4; margin-top: 15px;">
+                    Ang page na ito ay protektado ng Google reCAPTCHA para masiguro na hindi ka bot. 
+                    <a href="#" style="color: #0071eb; text-decoration: none; margin-left: 4px;" onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'">Matuto pa.</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <header class="hero">
+        <nav class="navbar">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/0/08/Netflix_2015_logo.svg" class="logo" alt="Netflix">
+            <div class="nav-right">
+                <div class="lang-container">
+                    <span class="globe">文</span>
+                    <select class="lang-dropdown" onchange="changeLanguage(this.value)">
+                        <option value="ph" selected>Filipino</option>
+                        <option value="en">English</option>
+                    </select>
+                </div>
+                <button class="signin-btn" onclick="openSignIn()">Mag-sign In</button>
+            </div>
+        </nav>
+
+        <div class="hero-content">
+            <h1>Walang limitasyong pelikula, TV show, at iba pa</h1>
+            <p class="price-tag">Simula sa ₱169. Kanselahin anumang oras.</p>
+            <p class="email-instruction">Handa ka na bang manood? Ilagay ang iyong email para simulan o ituloy ang iyong membership.</p>
+            <div class="email-form">
+                <input type="email" placeholder="Email address">
+                <button class="get-started" onclick="window.location.href='https://www.netflix.com/ph/'">Magsimula Na ></button>
+            </div>
+        </div>
+
+        <div class="arc-wrapper">
+            <div class="arc"></div>
+        </div>
+        <div class="hero-overlay"></div>
+    </header>
+
+    <section class="trending-section">
+        <h1>Trending Ngayon</h1>
+        <div class="movie-slider-container">
+            <button class="slider-arrow arrow-left" onclick="moveSlider(-1)">&#10094;</button>
+            <div class="movie-slider" id="movieSlider">
+                <div class="movie-card" data-rank="1"><img src="hi1.avif"></div>
+                <div class="movie-card" data-rank="2"><img src="hi2.avif"></div>
+                <div class="movie-card" data-rank="3"><img src="hi3.avif"></div>
+                <div class="movie-card" data-rank="4"><img src="hi4.webp"></div>
+                <div class="movie-card" data-rank="5"><img src="hi5.webp"></div>
+                <div class="movie-card" data-rank="6"><img src="hi6.jpg"></div>
+                <div class="movie-card" data-rank="7"><img src="hi7.avif"></div>
+                <div class="movie-card" data-rank="8"><img src="hi8.webp"></div>
+                <div class="movie-card" data-rank="9"><img src="hi9.jpg"></div>
+                <div class="movie-card" data-rank="10"><img src="hi10.jpg"></div>
+            </div>
+            <button class="slider-arrow arrow-right" onclick="moveSlider(1)">&#10095;</button>
+        </div>
+    </section>
+
+    <section class="reasons-section">
+        <h2>Higit pang Dahilan para Sumali</h2>
+        <div class="reasons-grid">
+            <div class="reason-card reason-1">
+                <h3>Manood sa iyong TV</h3>
+                <p>Manood sa mga Smart TV, Playstation, Xbox, Chromecast, Apple TV, at iba pa.</p>
+                <div class="p-icon">📺</div>
+            </div>
+            <div class="reason-card reason-2">
+                <h3>Mag-download para makapanood offline</h3>
+                <p>I-save ang iyong mga paborito nang madali para laging may mapapanood.</p>
+                <div class="p-icon">📥</div>
+            </div>
+            <div class="reason-card reason-3">
+                <h3>Manood kahit saan</h3>
+                <p>Mag-stream ng walang limitasyong pelikula at TV show sa iyong phone, tablet, laptop, at TV.</p>
+                <div class="p-icon">🔭</div>
+            </div>
+            <div class="reason-card reason-4">
+                <h3>Gumawa ng mga profile para sa mga bata</h3>
+                <p>Ipadala ang mga bata sa mga adventure kasama ang kanilang mga paboritong karakter sa isang space na para lang sa kanila — libre sa iyong membership.</p>
+                <div class="p-icon">🧒</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="faq-section">
+        <h2>Mga Madalas Itanong</h2>
+        <div class="faq-list">
+            <div class="faq-item-container" onclick="toggleFAQ(this)">
+                <div class="faq-item">Ano ang Netflix? <span>+</span></div>
+                <div class="faq-answer"><p>Ang Netflix ay isang streaming service na nag-aalok ng iba't ibang award-winning na TV show, pelikula, anime, documentary, at iba pa sa libu-libong internet-connected na device.</p></div>
+            </div>
+            <div class="faq-item-container" onclick="toggleFAQ(this)">
+                <div class="faq-item">Magkano ang Netflix? <span>+</span></div>
+                <div class="faq-answer"><p>Manood ng Netflix sa iyong smartphone, tablet, Smart TV, laptop, o streaming device, lahat sa isang fixed monthly fee. Ang mga plan ay mula ₱149 hanggang ₱549 kada buwan. Walang extra cost, walang kontrata.</p></div>
+            </div>
+            <div class="faq-item-container" onclick="toggleFAQ(this)">
+                <div class="faq-item">Saan ako pwedeng manood? <span>+</span></div>
+                <div class="faq-answer"><p>Manood kahit saan, anumang oras. Mag-sign in gamit ang iyong Netflix account para makapanood agad sa web sa netflix.com o sa anumang internet-connected na device na may Netflix app.</p></div>
+            </div>
+            <div class="faq-item-container" onclick="toggleFAQ(this)">
+                <div class="faq-item">Paano ako magkakansela? <span>+</span></div>
+                <div class="faq-answer"><p>Flexible ang Netflix. Walang nakakainis na kontrata at walang commitments. Madali mong makakansela ang iyong account online sa loob ng dalawang click. Walang cancellation fees.</p></div>
+            </div>
+            <div class="faq-item-container" onclick="toggleFAQ(this)">
+                <div class="faq-item">Ano ang mapapanood ko sa Netflix? <span>+</span></div>
+                <div class="faq-answer"><p>Ang Netflix ay may malawak na library ng mga feature film, documentary, TV show, anime, award-winning na Netflix originals, at iba pa. Manood hangga't gusto mo, anumang oras.</p></div>
+            </div>
+            <div class="faq-item-container" onclick="toggleFAQ(this)">
+                <div class="faq-item">Ok ba ang Netflix para sa mga bata? <span>+</span></div>
+                <div class="faq-answer"><p>Kasama ang Netflix Kids experience sa iyong membership para may kontrol ang mga magulang habang nage-enjoy ang mga bata sa family-friendly na mga TV show at pelikula sa sarili nilang space.</p></div>
+            </div>
+        </div>
+        <div class="faq-footer">
+            <p class="email-instruction">Handa ka na bang manood? Ilagay ang iyong email para simulan o ituloy ang iyong membership.</p>
+            <div class="email-form">
+                <input type="email" placeholder="Email address" class="netflix-input">
+                <button class="get-started" onclick="window.location.href='https://www.netflix.com/ph/'">Magsimula Na <span class="chevron">></span></button>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p class="footer-contact"><a href="#">May mga tanong? Kontakin kami.</a></p>
+        <div class="footer-links">
+            <ul>
+                <li><a href="#">FAQ</a></li>
+                <li><a href="#">Investor Relations</a></li>
+                <li><a href="#">Paraan ng Pagpapanood</a></li>
+                <li><a href="#">Impormasyon ng Korporasyon</a></li>
+                <li><a href="#">Sa Netflix Lang</a></li>
+            </ul>
+            <ul>
+                <li><a href="#">Help Center</a></li>
+                <li><a href="#">Trabaho</a></li>
+                <li><a href="#">Terms of Use</a></li>
+                <li><a href="#">Kontakin Kami</a></li>
+            </ul>
+            <ul>
+                <li><a href="#">Account</a></li>
+                <li><a href="#">I-redeem ang Gift Cards</a></li>
+                <li><a href="#">Privacy</a></li>
+                <li><a href="#">Speed Test</a></li>
+            </ul>
+            <ul>
+                <li><a href="#">Media Center</a></li>
+                <li><a href="#">Bumili ng Gift Cards</a></li>
+                <li><a href="#">Cookie Preferences</a></li>
+                <li><a href="#">Legal Notices</a></li>
+            </ul>
+        </div>
+        <div class="lang-container">
+            <span class="lang-icon">文</span>
+            <select class="lang-dropdown" onchange="changeLanguage(this.value)">
+                <option value="ph" selected>Filipino</option>
+                <option value="en">English</option>
+            </select>
+        </div>
+        <p class="footer-country">Netflix Pilipinas</p>
+        <p class="recaptcha-text" style="color: #8c8c8c; font-size: 13px; margin-top: 20px;">
+            Ang page na ito ay protektado ng Google reCAPTCHA para masiguro na hindi ka bot. <a href="#" style="color: #0071eb; text-decoration: none;">Matuto pa.</a>
+        </p>
+    </footer>
+
+    <script>
+        function changeLanguage(lang) {
+            if (lang === 'en') { window.location.href = 'index.html'; }
+            else { window.location.href = 'index2.html'; }
+        }
+
+        function moveSlider(direction) {
+            const slider = document.getElementById('movieSlider');
+            slider.scrollBy({ left: direction * 225, behavior: 'smooth' });
+        }
+
+        function toggleFAQ(element) {
+            const allContainers = document.querySelectorAll('.faq-item-container');
+            allContainers.forEach(container => {
+                if (container !== element) { container.classList.remove('active'); }
+            });
+            element.classList.toggle('active');
+        }
+
+        function openSignIn() {
+            document.getElementById('signInModal').style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeSignIn() {
+            document.getElementById('signInModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        window.onclick = function(event) {
+            let modal = document.getElementById('signInModal');
+            if (event.target == modal) { closeSignIn(); }
+        }
+    </script>
+</body>
+</html>
